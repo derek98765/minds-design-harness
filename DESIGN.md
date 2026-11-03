@@ -50,8 +50,11 @@ Key characteristics:
 ### Scope
 The scale and the aliases are on `:root`, so any page can use them. The
 component classes (`.btn-lit-orange-v2`, `.checkbox-v2`, …) are scoped
-`.v2 .x-v2` and do nothing without a `.v2` ancestor. A v2 page imports
-`tokens-v2.css` and wraps its content in `<div className="v2">`. Anything
+`.v2 .x-v2` and do nothing without a `.v2` ancestor, and the page wash is only
+drawn when the page contains a `.v2` element. So every page wraps its content
+in `<div className="v2">`. (The scoping is a leftover from when v2 was a
+sandbox beside v1 pages; `tokens-v2.css` itself is already loaded on every
+page by `Navigation.jsx`.) Anything
 portalled to `<body>` (Radix menus and dialogs, the toast) sits outside that
 subtree: put `v2` on the portalled content, or use the literals in
 `glass/glassMenuStyles.js`.
@@ -171,16 +174,12 @@ Every button is a pill (`--r-pill`), bold, sentence case, one line (`whitespace-
 
 Sizes (height · type): `sm` 32px · 13px, `md` 38px · 13px (default), `lg` 44px · 15px.
 
-**Marketing pages** — `.btn-grad-orange-v2` / `.btn-grad-blue-v2` (in
-`pages/Home/home.css`, scoped `.v2.home-v2`): the same lit tokens at 48px tall,
-24px side padding, 15px bold.
+**Homepage, About and campaign pages** — `Button` (`components/ui/button.jsx`)
+with `.btn-lit-orange-v2` added: the lit look at `Button`'s larger sizes (`md`
+default, `lg` for a hero). Plain `Button` without the lit class is the v1 flat
+pill — don't ship it.
 
 A lit button is the pair: gradient **and** shadow. The shadow holds the inset rim. A gradient without the shadow is a flat fill and is wrong. Disabled lit buttons drop the gradient and the shadow and sit pale and flat.
-
-`components/ui/button.jsx` (`Button`) is the v1 button and is still on some
-marketing sections. Don't use it for new v2 UI.
-
-**Buttons hug their content.** Width is label plus padding. No `w-full` / `flex-1` / fixed width unless the user asks for a full-width button.
 
 Do not shrink padding or type to fit a long label. Stack the row on small screens:
 
@@ -203,7 +202,7 @@ cards. That was the v1 rule.
 - Edge: `--line-strong-cool` or `--line-cool` at rest; on focus a 1px `--blue-lit` ring (box-shadow / `ring-1`), not an outline that squares the radius.
 - Radius: pill for single-line fields and search; large corners for `Textarea`.
 - Font size: 16px on mobile, 14px from md up (`text-[16px] md:text-[14px]`).
-- Components: `Textarea`, `SearchSelect`, `LimitInput` (number with save), `SearchBar v2`.
+- Components: `Textarea`, `SearchSelect`, `SearchBar v2`.
 
 ### Checkbox, radio, switch
 - **Checkbox** — `Checkbox` + `.checkbox-v2`: a glass box at rest; checked is lit blue, the same `--btn-primary-blue-*` tokens as the button.
@@ -217,9 +216,7 @@ Tabs, dropdowns, and segmented filters mark the current choice in `--blue-lit`, 
 - Dropdowns: `GlassTrigger` + `GlassMenuRow` (`glass/GlassMenu.jsx`), or `MindSelectMenu` to pick a Mind.
 - Multi-pick answers: `ChoiceChip`, selection on `aria-pressed`.
 - The active rail item is a translucent blue pill (`--glass-pill`) with `--blue-lit` ink and no border.
-
-### Icons
-Outline (Lucide) icons use `strokeWidth={2}`, not the 1.5 default, which reads too thin at UI sizes. Small chevrons and checks at 14–16px can go to 2.4.
+- The Profile nav (`Rail`) takes three forms by width: a fixed vertical glass rail from `lg`; a sticky top pill strip (icon + label) in the `md`–`lg` tablet band; and, below `md`, a floating glass tab bar pinned to the viewport foot (in the main nav's `.nav-bar-glass-v2`), icons only, each a 44px target, the active one a filled `--blue-lit` disc. It scrolls horizontally and centres the active tab (ten destinations don't fit a phone), sits at `z-40` (under the nav drawer, dialogs and toasts), and respects `env(safe-area-inset-bottom)`.
 
 ### Icon buttons
 `IconBtn` (kit): 32px (or 40), `--r-sm` corners, `--text-muted-cool` icon that
@@ -230,7 +227,7 @@ actions down a list are always icons, never text buttons.
 - **Modal** — `Modal` / `SplitModal` (`components/ui/modal.jsx`): a bottom sheet on phones, a centred card from md, on `--bg-modal`. Only the body scrolls, with a fade over the bottom edge while more is hidden.
 - **Toast** — `toast` from `Profile/toastV2.jsx` (sonner's call shape): success / error / info / warning / loading, optional action.
 - **Inline notice** — `.inline-notice-v2` with `-info` / `-success` / `-warning` / `-error`.
-- **Tag / status pill** — the kit's `Pill`, tones neutral / cool / success / blue / warning / error. A light solid `-soft` fill with matching ink; never a gradient. The only gradient badge is `.badge-gradient-v2` ("Customizable"), a special one-off marking a configurable Mind. Don't use it as a status or category tag unless the user asks for it.
+- **Status pill** — the kit's `Pill`, tones neutral / cool / success / blue / warning / error.
 - **Loading** — `LoadingMark` for a view waiting on one thing with no shape yet; skeletons for content that has a shape.
 - **Scrollbar** — `.scroll-cool-v2` (dialogs, launch modal) or `.scroll-neutral-v2` (Profile rail) on the element that scrolls.
 
@@ -287,7 +284,7 @@ Motion confirms that something arrived or changed. It does not perform.
 ## 8. Do's and Don'ts
 
 ### Do
-- Import `tokens-v2.css`, wrap the page in `.v2`, and use the v2 aliases and classes.
+- Wrap the page in `.v2` (the v2 classes and the page wash only work inside it), and use the v2 aliases and classes.
 - Use lit orange for the one primary ask, lit blue for the other filled actions.
 - Set glass text in cool grey.
 - Keep button labels on one line. Stack the row before shortening type.
@@ -312,9 +309,9 @@ Motion confirms that something arrived or changed. It does not perform.
 
 | Name | Width | What changes |
 |------|-------|----------------|
-| Mobile | ≤767px | Smallest type step. Single column. Inputs at 16px. Modals become bottom sheets. |
-| Tablet | 768–1024px | Middle marketing type. Grids open. |
-| Desktop | ≥1025px | Full type. Split sections sit side by side. The Profile rail appears from lg. |
+| Mobile | ≤767px | Smallest type step. Single column. Inputs at 16px. Modals become bottom sheets. The Profile nav is a floating glass tab bar pinned to the viewport foot (icons only). |
+| Tablet | 768–1024px | Middle marketing type. Grids open. The Profile nav is a sticky top pill strip (icon + label). |
+| Desktop | ≥1025px | Full type. Split sections sit side by side. The Profile rail appears from lg (fixed vertical glass rail). |
 | Wide | ≥1536px | Content caps at `--max-w`. The wash stays fixed. |
 
 Button rows stack before labels wrap. Split sections stack image below text. The nav may collapse to a sheet. Check 390px for overflow, especially button edges.
@@ -322,9 +319,9 @@ Button rows stack before labels wrap. Split sections stack image below text. The
 ## 10. Agent Prompt Guide
 
 ### Quick reference
-- Ground: `import "@/assets/styles/tokens-v2.css"` and a `.v2` wrapper
-- Loud CTA: `<Action look="primary">` (product) or `.btn-grad-orange-v2` (marketing)
-- Other filled CTA: `<Action look="primary-blue">` or `.btn-grad-blue-v2`
+- Ground: a `<div className="v2">` wrapper around the page
+- Loud CTA: `<Action look="primary">` (Profile, Pricing) or `<Button variant="primary" className="btn-lit-orange-v2">` (homepage, About, campaign pages)
+- Other filled CTA: `<Action look="primary-blue">`
 - Quiet pair: `<Action look="secondary">`
 - Card: the kit's `Card` (`.glass-card-v2`)
 - Page title (product): `text-h4` in `--text-title-cool` (`PageTitle`)
@@ -333,7 +330,7 @@ Button rows stack before labels wrap. Split sections stack image below text. The
 - Eyebrow: `text-label` in `--text-muted-cool`
 
 ### Iteration
-1. Import the v2 tokens and wrap the page in `.v2`.
+1. Wrap the page in `.v2`. The v2 classes and the page wash only apply inside it.
 2. Set type before decoration. Marketing headlines stay large.
 3. Add one lit orange action. Everything else is blue or secondary.
 4. Check every spacing number against the token list.

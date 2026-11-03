@@ -37,13 +37,12 @@ function AccordionTrigger({ className, children, ...props }) {
         data-slot="accordion-trigger"
         className={cn(
           "flex flex-1 items-center justify-between w-full px-24 py-16 text-left gap-16 outline-none cursor-pointer",
-          "font-medium text-semantic-text transition-colors duration-200",
+          "font-medium text-[18px] leading-[1.55] text-semantic-text transition-colors duration-200",
           "data-[state=open]:text-brand-blue-01",
           "[&_.icon-plus]:block [&_.icon-minus]:hidden",
           "data-[state=open]:[&_.icon-plus]:hidden data-[state=open]:[&_.icon-minus]:block",
           className
         )}
-        style={{ fontSize: "18px", lineHeight: "1.55" }}
         {...props}
       >
         <span>{children}</span>
@@ -63,8 +62,7 @@ function AccordionContent({ className, children, ...props }) {
     >
       <div className="mx-24 border-t border-neutral-200" />
       <div
-        className={cn("px-24 pb-24 pt-20 text-neutral-600", className)}
-        style={{ fontSize: "16px", lineHeight: "26px" }}
+        className={cn("px-24 pb-24 pt-20 text-[16px] leading-[26px] text-neutral-600", className)}
       >
         {children}
       </div>

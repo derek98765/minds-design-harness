@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Minds design tokens — synced from animocaminds-frontend @ 921c486e
+   Minds design tokens — synced from animocaminds-frontend @ 189e5a33
    (src/assets/styles/tokens-v2.css). Do not edit here: change the frontend
    and rerun the update-design-harness skill.
    ========================================================================== */
@@ -1900,6 +1900,13 @@ body:has(.nav-white-v2):not(:has(.v2)) {
    wash disappeared on the fill; the strong rule read darker than the border. */
 .faq-item-v2 [data-slot="accordion-content"] > div:first-child {
   border-color: color-mix(in srgb, var(--line-strong-cool) 50%, var(--line-cool));
+}
+/* Mobile pricing FAQ uses a shorter row padding, so the rule lines up with it. */
+@media (max-width: 767px) {
+  .faq-item-v2 [data-slot="accordion-content"] > div:first-child {
+    margin-left: var(--spacing-16);
+    margin-right: var(--spacing-16);
+  }
 }
 
 /* ── Blend-safe glass tile — the Redeem picker's Mind rows ────────────────
@@ -4042,6 +4049,35 @@ button.glass-ctl-v2:hover:not(:disabled) {
 .v2 .oneclick-name-v2 {
   transition: color 180ms ease;
 }
+
+/* Profile home phones only: give specialist names more room beside the pack.
+   Move all three artwork layers together so the shadow and wash stay aligned. */
+@media (width < 768px) {
+  .v2 .referral-hero-v2 {
+    background: linear-gradient(180deg, #fafbff 0%, #fafbff 168px, rgba(234, 239, 255, 0.88) 100%);
+    box-shadow: inset 0 1px 0 var(--glass-card-line), var(--glass-shadow);
+  }
+
+  .v2 .profile-home-hero-v2 .oneclick-name-v2 {
+    font-size: 13px;
+  }
+
+  .v2 .profile-home-hero-v2 .oneclick-name-v2 > svg {
+    display: none;
+  }
+
+  .v2 .profile-home-hero-v2 [data-mind-name="Scrum Master"],
+  .v2 .profile-home-hero-v2 [data-mind-name="Fitness Coach"] {
+    width: min-content;
+  }
+
+  .v2 .profile-home-hero-v2 .oneclick-card-v2,
+  .v2 .profile-home-hero-v2 .oneclick-cardshadow-v2,
+  .v2 .profile-home-hero-v2 .oneclick-cardwash-v2 {
+    right: -12px;
+  }
+}
+
 .v2 .oneclick-tile-v2:hover .oneclick-name-v2 {
   color: #ffffff;
 }

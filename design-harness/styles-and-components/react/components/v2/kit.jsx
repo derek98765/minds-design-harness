@@ -56,7 +56,7 @@ export function SectionHead({ title, count, action, sub, className }) {
         <div className="flex items-center gap-8">
           <h2 className="text-item-title !font-medium text-[var(--text-body-cool)] m-0">{title}</h2>
           {count != null && (
-            <span className="text-body-xs leading-[1.45] font-medium t-num text-[var(--text-muted-warm)] tabular-nums">{count}</span>
+            <span className="text-body-xs leading-[1.45] font-medium t-num text-[var(--text-label-cool)] tabular-nums">{count}</span>
           )}
         </div>
         {sub && <p className="text-body-sm leading-normal font-normal text-[var(--text-label-cool)] m-0 mt-2">{sub}</p>}

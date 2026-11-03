@@ -97,9 +97,10 @@ function FadeScroll({ open = true, className, scrollClassName, fadeClassName, ch
 
 /* ── One column ───────────────────────────────────────────────────────────── */
 
-function ModalLayout({ open, title, description, descriptionClassName, footer, children }) {
+function ModalLayout({ open, title, description, descriptionClassName, illustration, footer, children }) {
   return (
     <>
+      {illustration}
       <DialogHeader className="gap-16">
         <DialogTitle>{title}</DialogTitle>
         {description && (
@@ -132,15 +133,18 @@ function ModalLayout({ open, title, description, descriptionClassName, footer, c
 }
 
 /**
+ *   illustration          optional art above the title
  *   title / description   a centred heading and a lighter note under it
  *   children              the body (scrolls)
  *   footer                the action row, centred — usually one primary Action
+ *   showCloseButton       show the corner close control (default true)
  *   size                  "sm" 520px (default) or "lg" 1040px
  */
-function Modal({ open, onOpenChange, size = "sm", className, ...layout }) {
+function Modal({ open, onOpenChange, size = "sm", className, showCloseButton = true, ...layout }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
+        showCloseButton={showCloseButton}
         {...(!layout.description && { "aria-describedby": undefined })}
         className={cn("v2 !bg-[var(--bg-modal)] !gap-36 !pb-40 !pt-36", MODAL_WIDTHS[size], className)}>
         <ModalLayout open={open} {...layout} />
