@@ -49,12 +49,14 @@ export function Divider({ className }) {
 
 /* ── Headings ────────────────────────────────────────────────────────────── */
 
-export function SectionHead({ title, count, action, sub, className }) {
+/** `as` — the heading tag, for the page outline. `titleClassName` — replaces the
+ *  title's default type and colour (a section head sitting above its card). */
+export function SectionHead({ title, count, action, sub, className, titleClassName, as: Title = "h2" }) {
   return (
     <div className={cn("flex items-end justify-between gap-16 mb-12", className)}>
       <div className="min-w-0">
         <div className="flex items-center gap-8">
-          <h2 className="text-item-title !font-medium text-[var(--text-body-cool)] m-0">{title}</h2>
+          <Title className={cn("m-0", titleClassName ?? "text-item-title !font-medium text-[var(--text-body-cool)]")}>{title}</Title>
           {count != null && (
             <span className="text-body-xs leading-[1.45] font-medium t-num text-[var(--text-label-cool)] tabular-nums">{count}</span>
           )}
