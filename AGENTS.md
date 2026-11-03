@@ -91,6 +91,21 @@ Never write "Animoca Minds" in body copy, headlines, or UI. The lockup
     brand library). Both skills need the `image-gen` skill installed
     (https://github.com/derek98765/image-gen); if it's missing, point the user there.
 
+12. **Outline icons use stroke 2, not the Lucide default 1.5.** Set `strokeWidth={2}` on
+    every outline icon (2.4 for small chevrons/checks at 14–16px, where 2 still reads thin).
+    1.5 renders too thin at UI sizes. Never leave an icon at the library default.
+
+13. **Tags are light solid fills, never gradients.** Status tags, category tags and any
+    ordinary label use the kit's `Pill` (tones neutral / cool / success / blue / warning /
+    error): a `-soft` wash with matching ink. The gradient `.badge-gradient-v2`
+    ("Customizable") is a one-off special badge that marks a configurable Mind. Do **not**
+    use it as a tag unless the user explicitly asks for that special tag.
+
+14. **Buttons hug their content.** A button is as wide as its label plus padding; never
+    `w-full`, `flex-1` or `w-[...]` on a button by default. Make it full-width only when
+    the user asks. On mobile the stacked-row pattern in rule 10 uses `items-stretch`; keep
+    that only for the stacked pair, and never stretch a lone button.
+
 **Required skills.** Building pages needs the `responsive-design`
 (https://github.com/derek98765/responsive-design) and `image-optimization`
 (https://github.com/derek98765/image-optimization) skills installed. Use

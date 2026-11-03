@@ -180,6 +180,8 @@ A lit button is the pair: gradient **and** shadow. The shadow holds the inset ri
 `components/ui/button.jsx` (`Button`) is the v1 button and is still on some
 marketing sections. Don't use it for new v2 UI.
 
+**Buttons hug their content.** Width is label plus padding. No `w-full` / `flex-1` / fixed width unless the user asks for a full-width button.
+
 Do not shrink padding or type to fit a long label. Stack the row on small screens:
 
 `flex flex-col items-stretch gap-12 sm:flex-row sm:flex-wrap sm:items-center`
@@ -216,6 +218,9 @@ Tabs, dropdowns, and segmented filters mark the current choice in `--blue-lit`, 
 - Multi-pick answers: `ChoiceChip`, selection on `aria-pressed`.
 - The active rail item is a translucent blue pill (`--glass-pill`) with `--blue-lit` ink and no border.
 
+### Icons
+Outline (Lucide) icons use `strokeWidth={2}`, not the 1.5 default, which reads too thin at UI sizes. Small chevrons and checks at 14–16px can go to 2.4.
+
 ### Icon buttons
 `IconBtn` (kit): 32px (or 40), `--r-sm` corners, `--text-muted-cool` icon that
 goes `--text-title-cool` over `--bg-panel-cool` on hover. Repeated secondary
@@ -225,7 +230,7 @@ actions down a list are always icons, never text buttons.
 - **Modal** — `Modal` / `SplitModal` (`components/ui/modal.jsx`): a bottom sheet on phones, a centred card from md, on `--bg-modal`. Only the body scrolls, with a fade over the bottom edge while more is hidden.
 - **Toast** — `toast` from `Profile/toastV2.jsx` (sonner's call shape): success / error / info / warning / loading, optional action.
 - **Inline notice** — `.inline-notice-v2` with `-info` / `-success` / `-warning` / `-error`.
-- **Status pill** — the kit's `Pill`, tones neutral / cool / success / blue / warning / error.
+- **Tag / status pill** — the kit's `Pill`, tones neutral / cool / success / blue / warning / error. A light solid `-soft` fill with matching ink; never a gradient. The only gradient badge is `.badge-gradient-v2` ("Customizable"), a special one-off marking a configurable Mind. Don't use it as a status or category tag unless the user asks for it.
 - **Loading** — `LoadingMark` for a view waiting on one thing with no shape yet; skeletons for content that has a shape.
 - **Scrollbar** — `.scroll-cool-v2` (dialogs, launch modal) or `.scroll-neutral-v2` (Profile rail) on the element that scrolls.
 

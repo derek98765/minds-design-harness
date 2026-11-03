@@ -11,7 +11,7 @@ Finance Buddy, a bowl for Meal Planner, and so on) in
 
 ## UI icons
 
-Interface icons — nav, rows, menus, empty states — are Lucide, stroke 1.5,
+Interface icons — nav, rows, menus, empty states — are Lucide, stroke 2 (`strokeWidth={2}`; the 1.5 default is too thin, and 14–16px chevrons/checks can use 2.4),
 `currentColor`, sized to the control. On glass they use the cool grey text
 tokens (`--text-label-cool` at rest, `--blue-lit` when selected or hovered).
 

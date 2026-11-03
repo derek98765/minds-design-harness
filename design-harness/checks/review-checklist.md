@@ -44,6 +44,9 @@ Walk this before calling a page done. It takes about two minutes.
 - [ ] Every button is a pill. No square or slightly-rounded buttons anywhere.
 - [ ] A filled button is a lit solid: top-lit gradient plus the inset rim and
       tinted drop. A flat orange or flat navy fill is the retired look.
+- [ ] Outline icons are stroke 2 (not the 1.5 default).
+- [ ] Tags are light solid `Pill`s, not gradients. `.badge-gradient-v2` ("Customizable") appears only if the user asked for it.
+- [ ] Buttons hug their label. None is full-width unless the user asked.
 - [ ] Card shadows are the blue-grey `--elev-card` pair, not a neutral grey drop.
 
 ## 5. Copy
