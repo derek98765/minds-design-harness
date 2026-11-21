@@ -5,12 +5,14 @@ without being a designer.
 
 ## Set it up
 
-Copy three things into your project folder:
+Copy these into your project folder:
 
 ```
 your-project/
 ├── CLAUDE.md          ← from this repo's root
 ├── AGENTS.md          ← from this repo's root
+├── DESIGN.md          ← from this repo's root
+├── .claude/agents/    ← the design-reviewer agent
 └── design-harness/    ← this whole folder
 ```
 
@@ -53,13 +55,17 @@ Open Claude Code in your project and describe the page you want:
 
 > Build a registration page for our Minds launch event on March 3rd.
 
-That's the whole workflow. Claude picks up the rules and builds to them. You don't need
-to know the design system — it does.
+Before building, the agent shows you a short brief and a section plan. Check them:
+that's where you steer the page. You don't need to know the design system — it does.
 
 ## What you get
 
-A page on the v2 system: cool wash, glass, lit controls, the right type and spacing,
-checked against the rules before it's handed to you.
+A page on the v2 system, laid out from the design team's section patterns, checked by
+scripts, and reviewed from screenshots at desktop and 390px. You get the screenshots
+and the review scores with it.
+
+For screenshots, Claude and Codex use their built-in browser. Other agents need
+Playwright, installed once: `npm i -D playwright && npx playwright install chromium`.
 
 ## If you want to build by hand instead
 
@@ -92,6 +98,9 @@ renders at 40px and the layout breaks with no error. When in doubt, round down.
 ## What's in here
 
 ```
+process.md               The steps the agent follows for a new page.
+patterns/                How the design team lays out sections, with real sizes.
+review/                  The rubric and instructions for the independent design review.
 spec/                    The design rules. Brand-*.md files cover logo, characters,
                          imagery, icons, and copy voice. The core rules live in ../DESIGN.md.
 styles-and-components/   What you build with — tokens.css, the HTML starter, the React
@@ -99,15 +108,14 @@ styles-and-components/   What you build with — tokens.css, the HTML starter, t
 checks/                  Scripts that catch mistakes, plus a human review checklist.
 assets/                  artwork/ (info-graphics, avatars, illustrations),
                          minds-mascot/ (clean Mind cutouts, toy cards), brand/ (logos, icons, fonts).
-sample-screens/          Full-page screenshots of shipped pages: homepage, onboarding (launch modal),
-                         and the signed-in profile pages.
+sample-screens/          Full-page screenshots of shipped pages, with notes on what makes them work.
 ```
 
 ## Questions a designer would ask you
 
 If you're unsure whether a page is right, the fast answers:
 
-- **What is the ground?** The cool wash. Blooms behind glass on a marketing page.
+- **What is the ground?** The cool wash, from a `<div class="v2">` inside `<body>`.
 - **How much orange?** One lit-orange action per view. Other filled actions are lit blue.
 - **Checked on a phone?** 390px wide. Always.
 
