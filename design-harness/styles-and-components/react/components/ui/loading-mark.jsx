@@ -1,11 +1,11 @@
-import loadingAnimation from "@/assets/minds-loading.svg"
-import { cn } from "@/lib/utils"
+import loadingAnimation from "@/assets/minds-loading.svg";
+import { cn } from "@/lib/utils";
 
 const SIZES = {
   sm: "size-36",
   md: "size-60",
   lg: "size-96",
-}
+};
 
 /**
  * The Minds logo head bouncing: the loading mark for a view that is waiting on
@@ -21,8 +21,9 @@ function LoadingMark({ size = "md", className, ...props }) {
       alt=""
       aria-hidden="true"
       className={cn("block shrink-0", SIZES[size], className)}
-      {...props} />
+      {...props}
+    />
   );
 }
 
-export { LoadingMark }
+export { LoadingMark };

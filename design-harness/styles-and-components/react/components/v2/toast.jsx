@@ -39,13 +39,7 @@ function make(variant) {
     const { description, action, className, ...rest } = options;
     return sonnerToast.custom(
       id => (
-        <ToastV2
-          id={id}
-          title={message}
-          description={description}
-          action={action}
-          variant={key}
-        />
+        <ToastV2 id={id} title={message} description={description} action={action} variant={key} />
       ),
       {
         // Sonner's own padding/background/border would otherwise paint

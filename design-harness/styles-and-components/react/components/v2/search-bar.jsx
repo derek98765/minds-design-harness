@@ -33,7 +33,14 @@ const SIZE_STYLES = {
  *   v2?: boolean,
  * }} props
  */
-export default function SearchBar({ value, onChange, placeholder, className = "", size = "sm", v2 = false }) {
+export default function SearchBar({
+  value,
+  onChange,
+  placeholder,
+  className = "",
+  size = "sm",
+  v2 = false,
+}) {
   const { t } = useTranslation("common");
   const inputRef = useRef(null);
   const s = SIZE_STYLES[size];
@@ -71,7 +78,10 @@ export default function SearchBar({ value, onChange, placeholder, className = ""
       {value && (
         <button
           type="button"
-          onClick={() => { onChange(""); inputRef.current?.focus(); }}
+          onClick={() => {
+            onChange("");
+            inputRef.current?.focus();
+          }}
           aria-label={t("Clear search")}
           className={`absolute z-10 top-1/2 -translate-y-1/2 cursor-pointer ${clearClass}`}
         >

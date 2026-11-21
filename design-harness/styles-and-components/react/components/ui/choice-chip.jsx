@@ -1,5 +1,5 @@
-import { Check } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 /**
  * A pill you tick on or off: one of several short answers ("Daily briefing",
@@ -22,11 +22,12 @@ function ChoiceChip({ selected = false, className, children, ...props }) {
           : "bg-[var(--bg-card)] text-[var(--text-body-cool)] border-[var(--line-cool)] hover:border-[var(--line-strong-cool)] hover:text-[var(--text-title-cool)]",
         className
       )}
-      {...props}>
+      {...props}
+    >
       {children}
       {selected && <Check size={13} strokeWidth={3} />}
     </button>
   );
 }
 
-export { ChoiceChip }
+export { ChoiceChip };

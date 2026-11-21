@@ -47,7 +47,10 @@ function AccordionTrigger({ className, children, ...props }) {
       >
         <span>{children}</span>
         <Minus size={24} className="icon-minus text-brand-blue-01 shrink-0" />
-        <Plus size={24} className="icon-plus shrink-0 text-neutral-900 group-hover/accordion-item:text-brand-blue-01 transition-colors duration-200" />
+        <Plus
+          size={24}
+          className="icon-plus shrink-0 text-neutral-900 group-hover/accordion-item:text-brand-blue-01 transition-colors duration-200"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

@@ -32,9 +32,14 @@ function MindChip({ className, children, ...props }) {
       {children}
       <svg
         className="hidden group-data-[state=on]:inline-block shrink-0"
-        width="13" height="13" viewBox="0 0 24 24" fill="none"
-        stroke="var(--color-brand-orange-01)" strokeWidth="3"
-        strokeLinecap="round" strokeLinejoin="round"
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="var(--color-brand-orange-01)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
         <polyline points="20 6 9 17 4 12" />

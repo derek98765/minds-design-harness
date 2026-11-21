@@ -1,0 +1,6 @@
+/* Portalled menus that opt into v2 must override the page wrapper's transparent background. */
+.v2[data-slot="dropdown-menu-content"],
+.v2[data-slot="dropdown-menu-sub-content"] {
+  background-color: var(--bg-card, var(--color-base-white));
+  color: var(--text-body-cool, var(--color-semantic-text));
+}

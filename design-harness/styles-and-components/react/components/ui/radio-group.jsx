@@ -1,17 +1,15 @@
-import * as React from "react"
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group"
+import * as React from "react";
+import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
-function RadioGroup({
-  className,
-  ...props
-}) {
+function RadioGroup({ className, ...props }) {
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
       className={cn("grid w-full gap-2", className)}
-      {...props} />
+      {...props}
+    />
   );
 }
 
@@ -81,14 +79,16 @@ function RadioGroupItem({
         "hover:border-brand-orange-01",
         "focus-visible:ring-2 focus-visible:ring-brand-orange-01 focus-visible:ring-offset-2",
         "data-[state=checked]:border-brand-orange-01 data-[state=checked]:ring-1 data-[state=checked]:ring-brand-orange-01 data-[state=checked]:bg-brand-orange-04",
-        centered ? "flex-col items-center justify-center p-[16px] gap-[10px]" : "flex-row items-start p-[14px] gap-[12px]",
+        centered
+          ? "flex-col items-center justify-center p-[16px] gap-[10px]"
+          : "flex-row items-start p-[14px] gap-[12px]",
         className
       )}
       {...props}
     >
       {/* Radio circle — top-left corner for centered cards, inline for left-aligned */}
-      {(showRadio || _showRadioMobile) && (
-        centered ? (
+      {(showRadio || _showRadioMobile) &&
+        (centered ? (
           <span
             className={cn(
               "absolute top-[12px] left-[12px] shrink-0 flex aspect-square size-[18px] rounded-full border-2 border-neutral-200 bg-base-white transition-[border-color,background-color] duration-150",
@@ -115,8 +115,7 @@ function RadioGroupItem({
               <span className="size-[6px] rounded-full bg-base-white" />
             </RadioGroupPrimitive.Indicator>
           </span>
-        )
-      )}
+        ))}
 
       {/* Content — centered cards use a fixed icon row so icon + title always align across cards */}
       {centered ? (
@@ -149,7 +148,7 @@ function RadioGroupItem({
           <p
             className={cn(
               "m-0 font-bold text-neutral-900 text-left",
-              !icon && "text-[16px] xl:text-[14px]",
+              !icon && "text-[16px] xl:text-[14px]"
             )}
             style={{ lineHeight: "1.4" }}
           >
@@ -159,7 +158,7 @@ function RadioGroupItem({
             <p
               className={cn(
                 "m-0 font-normal text-neutral-600 text-left",
-                !icon && "text-body-sm xl:text-body-xs",
+                !icon && "text-body-sm xl:text-body-xs"
               )}
               style={{ fontSize: "12px", lineHeight: "1.55" }}
             >
@@ -172,4 +171,4 @@ function RadioGroupItem({
   );
 }
 
-export { RadioGroup, RadioGroupItem }
+export { RadioGroup, RadioGroupItem };
