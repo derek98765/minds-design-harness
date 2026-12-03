@@ -1,7 +1,7 @@
 # Minds design harness — agent rules
 
-You are building a **Minds** campaign or landing page. Follow these exactly.
-They override your defaults.
+You are building **Minds** UI: a campaign or landing page, or a product screen.
+Follow these exactly. They override your defaults.
 
 ## Keep agent instructions mirrored
 
@@ -10,7 +10,24 @@ same change to the other file in the same commit so their contents remain identi
 
 ## Before you write any UI
 
-Read [DESIGN.md](DESIGN.md). It is short and it is the system.
+1. Read [DESIGN.md](DESIGN.md). It is the system.
+2. For a new page or section, follow [design-harness/process.md](design-harness/process.md):
+   brief → copy → section plan from [patterns](design-harness/patterns/README.md) →
+   build → checks → screenshots → independent review.
+   For a small change (one component, a copy edit), build and run the checks.
+
+## Where to look
+
+| When you need to… | Read |
+|---|---|
+| Pick a colour, size, space, radius or shadow | [design-harness/tokens.md](design-harness/tokens.md) |
+| Pick a component | [design-harness/components.md](design-harness/components.md) |
+| Lay out a section | [design-harness/patterns/](design-harness/patterns/README.md) |
+| Set widths, gutters, section spacing | [design-harness/layout.md](design-harness/layout.md) |
+| Act on "bigger", "more space", "make it pop"… | [design-harness/intent.md](design-harness/intent.md) |
+| Find the token and component files in the frontend repo | [design-harness/project-map.md](design-harness/project-map.md) |
+
+Read only what the task needs.
 
 ## The brand is "Minds"
 
@@ -29,22 +46,24 @@ Never write "Animoca Minds" in body copy, headlines, or UI. The lockup
    Common mistakes: `py-5`, `gap-6`, `py-10`, `gap-10`, `py-14`, `gap-14`, `gap-28`, `py-28`.
 
 2. **Never hardcode a color, size, radius, or shadow.** Everything lives in
-   [design-harness/styles-and-components/tokens.css](design-harness/styles-and-components/tokens.css). Use `var(--orange)` or `bg-orange`, not `#fd8d1d`.
+   [design-harness/styles-and-components/tokens.css](design-harness/styles-and-components/tokens.css). Use `var(--orange)`, not `#fd8d1d`. [tokens.md](design-harness/tokens.md) says which token to use.
 
 3. **Never use inline `style={{}}` for anything in the token system.** It overrides
    responsive classes and causes bugs that look like design mistakes.
 
-4. **Reuse what's in `design-harness/styles-and-components/`.** Do not build a one-off button, card, or input.
+4. **Reuse the existing components** (see [components.md](design-harness/components.md)). Do not build a
+   one-off button, card, or input. **Change sizes by steps:** "bigger" is the next step on the type,
+   spacing or button-size scale, never a new value (see [intent.md](design-harness/intent.md)).
 
 5. **Orange is for action only.** Exactly one orange CTA per section. If there are two,
    one of them is wrong. Orange is never a section/large-block background and never a heading
    color. The headline highlight (at most one phrase) is `--blue-lit`, and the eyebrow above a
    headline is cool grey (`--text-muted-cool`). Outside the CTA, orange appears only as a small,
-   non-clickable accent — a status badge, an icon-button hover fill — or as the soft blooms in
-   the page background. Never a large fill or a full-width bar.
+   non-clickable accent — a status badge, an icon-button hover fill. Never a large fill or a
+   full-width bar.
 
-   **Checked controls are not orange.** A checked checkbox or radio is lit blue
-   (`--gradient-blue` + `--shadow-lit-blue`). An on/off switch that means "running" is green
+   **Checked controls are not orange.** A checked checkbox is lit blue
+   (`.checkbox-v2`); a checked radio is a plain blue disc (`.pick-radio-v2`). An on/off switch that means "running" is green
    (`--gradient-switch-on`).
 
    **Which CTA color:** `primary` (orange) is the default for a CTA sitting directly on the
@@ -62,9 +81,10 @@ Never write "Animoca Minds" in body copy, headlines, or UI. The lockup
    rule above.
 
 7. **The ground is one cool wash; sections don't alternate backgrounds.** Every page sits on
-   the v2 wash (`.v2`, plus `.canvas-blooms` on marketing pages so glass has something to
-   frost). A section changes by what it contains — a photograph, a glass band, a bloom — not
-   by swapping beige and white, and never by a hairline rule. The v1 warm canvas and indigo
+   the v2 wash: wrap the content in `<div class="v2">` inside `<body>`. The wash is painted on
+   `body:has(.v2)`, so putting `.v2` on `<body>` itself does nothing. A section changes by what
+   it contains — a photograph, a glass band — not by swapping beige and white, and never by a
+   hairline rule. The v1 warm canvas and indigo
    band are retired.
 
 8. **No dark mode.** Do not add `prefers-color-scheme` blocks or dark variants.
@@ -120,19 +140,27 @@ Run the checks and fix anything they report:
 node design-harness/checks/check-spacing.mjs <your-file-or-dir>
 node design-harness/checks/check-hardcoded.mjs <your-file-or-dir>
 node design-harness/checks/check-button-text.mjs <your-file-or-dir>
+node design-harness/checks/check-doc-refs.mjs <your-file-or-dir> --class-pattern '-v2$' \
+  --css design-harness/styles-and-components/tokens.css design-harness/styles-and-components/harness.css
 ```
+
+`check-doc-refs` catches a `-v2` class that doesn't exist (a made-up or misspelled name
+renders unstyled with no error). After syncing from the frontend, also run it on the
+harness's own docs: `CLAUDE.md DESIGN.md design-harness`.
 
 Point them at the page or folder you changed (e.g. `src`), not the whole project.
 
 Then walk [design-harness/checks/review-checklist.md](design-harness/checks/review-checklist.md) — it covers what a
-script cannot judge. Verify the page at 390px wide before calling it finished.
+script cannot judge. For a new page or section, finish steps 7–9 of the process:
+screenshots at 1440px and 390px, then the independent review.
 
 ## Which lane to build in
 
 | Situation | Lane |
 |---|---|
-| Static one-pager, no form logic, needs to open in a browser | `design-harness/styles-and-components/html/starter.html` |
+| Static one-pager, no form logic, needs to open in a browser | `design-harness/styles-and-components/html/starter.html` (loads `tokens.css` and `harness.css`) |
 | Has forms, state, routing, or data | `design-harness/styles-and-components/react/` |
+| Working inside the `animocaminds-frontend` repo | The repo's own tokens and components. The copies here are for projects outside it. |
 
 ## Read these only when the task calls for it
 
@@ -146,22 +174,11 @@ Do not read these by default — they are situational.
 | A specific Mind's icon, or drawing a new icon | [design-harness/spec/brand-iconography.md](design-harness/spec/brand-iconography.md) |
 | Writing or rewriting headlines and body copy | [design-harness/spec/voice-and-copy.md](design-harness/spec/voice-and-copy.md) |
 
-`design-harness/brand-guideline/` holds the two source PDFs. Consult them only if the markdown specs
-genuinely don't answer the question — they are slow and expensive to read. Start with
-`brand-guideline-lite.pdf` (1 page); reach for `brand-guideline-full.pdf` (34 pages)
-only when the lite version doesn't cover it. The full version wins if they conflict.
-See [design-harness/brand-guideline/README.md](design-harness/brand-guideline/README.md).
-
 ## What "good" looks like
 
 [design-harness/styles-and-components/style-guide.html](design-harness/styles-and-components/style-guide.html) shows every token and every component in
 `design-harness/styles-and-components/react/`, with how to use each one. When unsure whether your output is
 on-brand, compare it against the style guide rather than guessing.
 
-## Before starting a new page's UI
-
-Look at [design-harness/sample-screens/](design-harness/sample-screens/) — full-page screenshots of real, shipped Minds
-pages (the homepage, the launch-a-Mind modal, and the signed-in profile pages). Where the style
-guide shows components in isolation, this shows how they compose into a real page:
-section rhythm, density, and how much content actually fills a section. Skim it before
-laying out a new page, especially one similar to a page already in there.
+For how sections compose into a page, see [design-harness/patterns/](design-harness/patterns/README.md)
+and the annotated shipped pages in [design-harness/sample-screens/](design-harness/sample-screens/README.md).

@@ -1,5 +1,5 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 function Label({ className, ...props }) {
   return (
@@ -11,4 +11,4 @@ function Label({ className, ...props }) {
   );
 }
 
-export { Label }
+export { Label };

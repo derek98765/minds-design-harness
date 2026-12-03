@@ -61,7 +61,7 @@ Drawn from the brand guideline and shipped pages:
 
 ### Rules for headlines
 - **Never all caps.** Eyebrows are uppercase; headlines never are.
-- One phrase may be highlighted in indigo. One — never two, never in orange.
+- One phrase may be highlighted in blue (`--blue-lit`). One — never two, never in orange.
 - Sentence case or title case, consistently within a page.
 - Short enough to read in one breath. If it needs a comma and a semicolon, it's two headlines.
 
@@ -80,7 +80,7 @@ Drawn from the brand guideline and shipped pages:
 
 ## Eyebrows
 
-Uppercase, medium weight, indigo, two to four words. They orient, they don't sell.
+Uppercase, medium weight, cool grey (`--text-muted-cool`), two to four words. They orient, they don't sell.
 
 > MEET YOUR MIND · WHAT YOUR MIND CAN DO · QUESTIONS · HOW IT WORKS
 
@@ -134,5 +134,5 @@ verbatim.
 > no dashboard to learn.
 > **[Create your Mind]**  Free to try. No card, no setup call.
 
-Concrete, second person, one indigo highlight, one orange action, and the objection
+Concrete, second person, one blue highlight, one orange action, and the objection
 handled under the button.

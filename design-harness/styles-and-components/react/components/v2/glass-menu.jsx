@@ -65,7 +65,9 @@ export const GlassTrigger = forwardRef(function GlassTrigger(
       )}
       {...rest}
     >
-      {dot && <span className="w-[7px] h-[7px] rounded-full shrink-0" style={{ background: dot }} />}
+      {dot && (
+        <span className="w-[7px] h-[7px] rounded-full shrink-0" style={{ background: dot }} />
+      )}
       {leading && <span className="shrink-0 inline-flex items-center">{leading}</span>}
       {/* min-w-0 + truncate so a long Mind name shortens instead of stretching
           the trigger past its container — the composer's row has a send button

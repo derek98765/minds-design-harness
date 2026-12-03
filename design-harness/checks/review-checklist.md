@@ -11,9 +11,9 @@ Walk this before calling a page done. It takes about two minutes.
 
 - [ ] **The page sits on the cool wash** (`#f6f7fa` → `#fbfcfe`), not on warm beige
       and not on alternating beige and white bands.
-- [ ] A marketing page with glass adds the blue and orange blooms. Glass over a
-      flat colour reads as a grey box.
-- [ ] Cards are `.glass-card` (or a nested glass shell), with the lit top edge
+- [ ] The content is wrapped in `<div class="v2">` inside `<body>`, not `.v2` on
+      `<body>` itself — otherwise the wash doesn't paint.
+- [ ] Cards are `.glass-card-v2` (or a nested glass shell), with the lit top edge
       and the blue-grey drop. No beige card on a white section.
 - [ ] Text on glass is cool grey. Warm grey on a cool panel reads brown.
 
@@ -65,7 +65,7 @@ Walk this before calling a page done. It takes about two minutes.
       not a photo of a person with a character composited in.
 - [ ] Collector cards are used whole. Names on text-free figurines are HTML.
       Do not bake a new headline into a scene.
-- [ ] Image radius matches the scale — `--radius-md` for small tiles, `--radius-xl` for
+- [ ] Image radius matches the scale — `--r-md` for small tiles, `--r-xl` for
       large feature surfaces — and it isn't full-bleed edge to edge on desktop.
 
 ## 7. Mobile — check at 390px

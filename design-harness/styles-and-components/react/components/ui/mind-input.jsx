@@ -2,12 +2,21 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 
-function MindInput({ className, style, inputClassName, size = "default", as = "input", rows = 3, leftSlot, rightSlot, muted, ...inputProps }) {
+function MindInput({
+  className,
+  style,
+  inputClassName,
+  size = "default",
+  as = "input",
+  rows = 3,
+  leftSlot,
+  rightSlot,
+  muted,
+  ...inputProps
+}) {
   const [focused, setFocused] = useState(false);
 
-  const paddingClass = size === "sm"
-    ? "px-[20px] py-[14px]"
-    : "px-24 py-16";
+  const paddingClass = size === "sm" ? "px-[20px] py-[14px]" : "px-24 py-16";
 
   return (
     <div
@@ -17,7 +26,14 @@ function MindInput({ className, style, inputClassName, size = "default", as = "i
         paddingClass,
         className
       )}
-      style={{ borderColor: muted ? "var(--color-neutral-200)" : focused ? "var(--color-neutral-900)" : "var(--color-neutral-200)", ...style }}
+      style={{
+        borderColor: muted
+          ? "var(--color-neutral-200)"
+          : focused
+            ? "var(--color-neutral-900)"
+            : "var(--color-neutral-200)",
+        ...style,
+      }}
     >
       {leftSlot && <span className="shrink-0 mr-[10px] flex items-center">{leftSlot}</span>}
       {as === "textarea" ? (
@@ -43,7 +59,15 @@ function MindInput({ className, style, inputClassName, size = "default", as = "i
           onBlur={() => setFocused(false)}
           // 16px on mobile keeps iOS from auto-zooming on focus; 14px from md+ matches the design.
           className={cn(size === "sm" && "text-[16px] md:text-[14px]", inputClassName)}
-          style={size === "sm" ? { lineHeight: "1.55", color: "var(--color-neutral-900)", fontFamily: "var(--font-family-primary)" } : undefined}
+          style={
+            size === "sm"
+              ? {
+                  lineHeight: "1.55",
+                  color: "var(--color-neutral-900)",
+                  fontFamily: "var(--font-family-primary)",
+                }
+              : undefined
+          }
           {...inputProps}
         />
       )}

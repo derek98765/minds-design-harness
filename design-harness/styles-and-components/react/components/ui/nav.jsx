@@ -106,7 +106,7 @@ function Nav({
             </button>
           )}
           {cta && (
-            <a href={cta.href} className="nav-cta-v2 btn-lit-orange">
+            <a href={cta.href} className="nav-cta-v2 btn-lit-orange-v2">
               {cta.label}
             </a>
           )}
@@ -156,7 +156,7 @@ function Nav({
             )
           )}
           {cta && (
-            <a href={cta.href} className="nav-cta-v2 btn-lit-orange mt-8 w-full">
+            <a href={cta.href} className="nav-cta-v2 btn-lit-orange-v2 mt-8 w-full">
               {cta.label}
             </a>
           )}

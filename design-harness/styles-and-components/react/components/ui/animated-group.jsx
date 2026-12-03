@@ -72,7 +72,7 @@ const presetVariants = {
   },
 };
 
-const mergeWithDefaults = (variants) => ({
+const mergeWithDefaults = variants => ({
   hidden: { ...defaultItemVariants.hidden, ...variants.hidden },
   visible: { ...defaultItemVariants.visible, ...variants.visible },
 });

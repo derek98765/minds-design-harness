@@ -38,13 +38,15 @@ export function Action({ look = "secondary", to, className, ...rest }) {
 }
 
 /** Usage & Billing layout v2: a section's label, description and action above its container. */
-export function BillingSection({ title, sub, action, children }) {
+export function BillingSection({ title, sub, action, headerClassName, children }) {
   return (
     <section>
       <SectionHead
         as="h3"
+        className={headerClassName}
         title={title}
         sub={sub}
+        subClassName="text-body-md"
         action={action}
         titleClassName="text-body-lg leading-body font-bold text-[var(--text-title-cool)]"
       />

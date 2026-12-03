@@ -41,9 +41,7 @@ function Stepper({ steps, currentStep, className, connectorClassName }) {
                   fontSize: "14px",
                   lineHeight: "2",
                   fontWeight: isReached ? 700 : 500,
-                  color: isReached
-                    ? "var(--color-neutral-900)"
-                    : "var(--color-neutral-600)",
+                  color: isReached ? "var(--color-neutral-900)" : "var(--color-neutral-600)",
                   opacity: isReached ? 1 : 0.5,
                 }}
               >
@@ -52,7 +50,12 @@ function Stepper({ steps, currentStep, className, connectorClassName }) {
             </div>
 
             {i < steps.length - 1 && (
-              <div className={cn("flex items-center justify-center h-[32px] w-[80px] shrink-0", connectorClassName)}>
+              <div
+                className={cn(
+                  "flex items-center justify-center h-[32px] w-[80px] shrink-0",
+                  connectorClassName
+                )}
+              >
                 <div
                   className="h-[2px] w-full rounded-full transition-colors"
                   style={{

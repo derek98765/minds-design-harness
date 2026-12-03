@@ -81,9 +81,6 @@ Cool is the default on glass and on the page. Warm is for content that sits on a
 
 Lines follow the same temperatures: `--line-light-*`, `--line-*`, `--line-strong-*` (steps 50, 100, 200).
 
-The legacy `--ink-*` / `--line-card` / `--tray-*` names are a `.v2`-scoped
-migration shim for Profile. New code uses the aliases above.
-
 ### Ground
 - **The wash** — `linear-gradient(180deg, #f6f7fa, #fbfcfe)`, painted on `body:has(.v2)` with `background-attachment: fixed`, so it runs unbroken behind the floating nav. It applies to every v2 page at once and stays cool. If one page needs a different ground, give that page's sections a background; don't edit the wash.
 - `--canvas` `#fafafa` (`--bg-page-neutral`) — the flat canvas colour under it.
@@ -186,7 +183,7 @@ Do not shrink padding or type to fit a long label. Stack the row on small screen
 `flex flex-col items-stretch gap-12 sm:flex-row sm:flex-wrap sm:items-center`
 
 ### Glass
-- **Content card** — `.glass-card-v2` (the kit's `Card` uses it). One panel. White at 0.85, 14px blur, saturate 1.35, inset white top edge, `--elev-card` drop; hover lifts to `--elev-card-hover`. Radius `--r-lg` (16px). Not `.v2`-scoped, so it works anywhere.
+- **Content card** — `.glass-card-v2` (the kit's `Card` uses it). One panel. White at 0.85, 14px blur, saturate 1.35, inset white top edge, `--elev-card` drop; hover lifts to `--elev-card-hover`. Radius `--r-lg` (16px). Its fill comes from `--glass-card`, which is defined on `.v2`, so use it inside a `.v2` wrapper.
 - **No-blur variant** — add `.glass-noblur-v2` on a card that hosts `mix-blend-multiply` media (the Mind portraits). Backdrop blur isolates the blend and leaves white corners.
 - **Nested shell** — the rail and the glass menus: an outer lens (`--glass-outer`, `--glass-rim`) around an inner body (`--glass-inner`) with a 3px gap. The gap is the rim. Collapsing it to one bordered div flattens the glass. Portalled menus take their values from `glass/glassMenuStyles.js`.
 - Glass needs the v2 wash behind it. On a flat colour, blur is invisible.
@@ -342,15 +339,36 @@ The `/style-guide` page (dev only) renders the v2 tokens, glass, and every
 component, each with its source file. Compare against it.
 
 <!-- harness-only:start -->
-<!-- Everything above this block is synced from animocaminds-frontend's
-     DESIGN.md by its update-design-harness skill: edit it there, not here.
-     This block belongs to the harness: edit it here; the sync keeps it. -->
+<!-- The frontend stopped tracking DESIGN.md (animocaminds-frontend 367af219),
+     so this file is the only copy. Edit all of it here. The block below is
+     about this harness's own files; the part above is the design system. -->
 
 ## In this harness
 
 `design-harness/styles-and-components/tokens.css` is the frontend's
 `tokens-v2.css`, plus an appendix of the legacy tokens the synced components
 still use. `react/` holds the synced component library and v2 components.
+`harness.css` is harness-owned and never synced: the homepage's 48px marketing
+buttons (`.btn-grad-orange-v2`, `.btn-grad-blue-v2`, and `.btn-marketing-v2` to
+size `.btn-outline-blue-v2`), re-scoped to any `.v2` page, plus the styles for
+the harness-only `Nav`, `Notice` and `Switch`. Load it after `tokens.css`.
+The page wash is a plain top-to-bottom fade; there are no canvas blooms.
+
+### Frontend paths above → files here
+
+The spec above names files in the frontend repo. In this harness they are:
+
+| Spec says | Here |
+|---|---|
+| `src/assets/styles/tokens-v2.css` | `styles-and-components/tokens.css` |
+| `pages/Home/home.css` (marketing buttons) | `styles-and-components/harness.css` |
+| `src/components/ui/` | `styles-and-components/react/components/ui/` |
+| Profile kit (`kit.jsx`), `Card`, `Btn`, `IconBtn`, `Pill` | `react/components/v2/kit.jsx` |
+| `Action` (`components/billing/ui.jsx`) | `react/components/v2/action.jsx` |
+| `glass/GlassMenu.jsx`, `glass/glassMenuStyles.js` | `react/components/v2/glass-menu.jsx`, `glassMenuStyles.js` |
+| `Profile/toastV2.jsx` | `react/components/v2/toast.jsx` |
+| `SearchBar v2` | `react/components/v2/search-bar.jsx` |
+| The `/style-guide` page | `styles-and-components/style-guide.html` |
 
 ### Where to look next
 

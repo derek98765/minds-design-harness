@@ -10,17 +10,13 @@ const buttonVariants = cva(
       variant: {
         // ── Filled ──────────────────────────────────────────────────────────
         // Primary: orange — use on any background
-        primary:
-          "rounded-full bg-brand-orange-01 text-base-white hover:brightness-110",
+        primary: "rounded-full bg-brand-orange-01 text-base-white hover:brightness-110",
         // Secondary: blue — use on light backgrounds
-        secondary:
-          "rounded-full bg-brand-blue-01 text-base-white hover:brightness-125",
+        secondary: "rounded-full bg-brand-blue-01 text-base-white hover:brightness-125",
         // Tertiary dark: black — use on light backgrounds
-        tertiary:
-          "rounded-full bg-neutral-900 text-base-white hover:bg-neutral-600",
+        tertiary: "rounded-full bg-neutral-900 text-base-white hover:bg-neutral-600",
         // Tertiary light: white — use on dark/coloured backgrounds
-        "tertiary-light":
-          "rounded-full bg-base-white text-neutral-900 hover:bg-neutral-50",
+        "tertiary-light": "rounded-full bg-base-white text-neutral-900 hover:bg-neutral-50",
 
         // ── Outline ─────────────────────────────────────────────────────────
         // Matches the outlined row in Figma
@@ -55,8 +51,7 @@ const buttonVariants = cva(
           "bg-transparent font-semibold !px-0 text-neutral-600 underline underline-offset-4 hover:text-neutral-900",
 
         // ── Legacy brand aliases (ProfilePage) ──────────────────────────────
-        "brand-primary":
-          "rounded-full bg-brand-blue-01 text-base-white hover:bg-brand-blue-02",
+        "brand-primary": "rounded-full bg-brand-blue-01 text-base-white hover:bg-brand-blue-02",
         "brand-outline-blue":
           "rounded-full border border-brand-blue-01 bg-transparent text-brand-blue-01 hover:bg-brand-blue-01 hover:text-base-white",
         "brand-ghost-blue":
@@ -72,8 +67,10 @@ const buttonVariants = cva(
 
         // ── Legacy shadcn (kept for non-homepage usage) ──────────────────────
         default: "rounded-md bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "rounded-md bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline: "rounded-md border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+        destructive:
+          "rounded-md bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        outline:
+          "rounded-md border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
         ghost: "rounded-md hover:bg-accent hover:text-accent-foreground",
         link: "rounded-md text-primary underline-offset-4 hover:underline",
       },
@@ -100,18 +97,10 @@ const buttonVariants = cva(
   }
 );
 
-const Button = React.forwardRef(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    );
-  }
-);
+const Button = React.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot : "button";
+  return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+});
 Button.displayName = "Button";
 
 export { Button, buttonVariants };

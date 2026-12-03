@@ -80,20 +80,20 @@ const InfoMark = () => <SolidCircle d="M10 9.2v4.9M10 6.2v.1" strokeWidth={2.4} 
 const WarningMark = () => {
   const gid = useMemo(() => `toast-grad-v2-${++gidSeq}`, []);
   return (
-  <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
-    <LitGradient id={gid} />
-    <path
-      d="M8.7 2.9a1.5 1.5 0 0 1 2.6 0l6.9 12.3a1.5 1.5 0 0 1-1.3 2.2H3.1a1.5 1.5 0 0 1-1.3-2.2z"
-      fill={`url(#${gid})`}
-    />
-    <path
-      d="M10 7.6v3.8M10 14.1v.1"
-      fill="none"
-      stroke="#ffffff"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-    />
-  </svg>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+      <LitGradient id={gid} />
+      <path
+        d="M8.7 2.9a1.5 1.5 0 0 1 2.6 0l6.9 12.3a1.5 1.5 0 0 1-1.3 2.2H3.1a1.5 1.5 0 0 1-1.3-2.2z"
+        fill={`url(#${gid})`}
+      />
+      <path
+        d="M10 7.6v3.8M10 14.1v.1"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+      />
+    </svg>
   );
 };
 

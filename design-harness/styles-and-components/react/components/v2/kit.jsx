@@ -51,17 +51,44 @@ export function Divider({ className }) {
 
 /** `as` — the heading tag, for the page outline. `titleClassName` — replaces the
  *  title's default type and colour (a section head sitting above its card). */
-export function SectionHead({ title, count, action, sub, className, titleClassName, as: Title = "h2" }) {
+export function SectionHead({
+  title,
+  count,
+  action,
+  sub,
+  className,
+  titleClassName,
+  subClassName,
+  as: Title = "h2",
+}) {
   return (
     <div className={cn("flex items-end justify-between gap-16 mb-12", className)}>
       <div className="min-w-0">
         <div className="flex items-center gap-8">
-          <Title className={cn("m-0", titleClassName ?? "text-item-title !font-medium text-[var(--text-body-cool)]")}>{title}</Title>
+          <Title
+            className={cn(
+              "m-0",
+              titleClassName ?? "text-item-title !font-medium text-[var(--text-body-cool)]"
+            )}
+          >
+            {title}
+          </Title>
           {count != null && (
-            <span className="text-body-xs leading-[1.45] font-medium t-num text-[var(--text-label-cool)] tabular-nums">{count}</span>
+            <span className="text-body-xs leading-[1.45] font-medium t-num text-[var(--text-label-cool)] tabular-nums">
+              {count}
+            </span>
           )}
         </div>
-        {sub && <p className="text-body-sm leading-normal font-normal text-[var(--text-label-cool)] m-0 mt-2">{sub}</p>}
+        {sub && (
+          <p
+            className={cn(
+              "text-body-sm leading-normal font-normal text-[var(--text-label-cool)] m-0 mt-2",
+              subClassName
+            )}
+          >
+            {sub}
+          </p>
+        )}
       </div>
       {action}
     </div>
@@ -116,7 +143,10 @@ export function PageTitle({ children, sub, action, titleAction, size = "lg", sub
             floating at its vertical centre. */}
         <div className="flex items-end gap-12 md:gap-20">
           <h1
-            className={cn("text-[var(--text-title-cool)] m-0", size === "md" ? "text-h4" : "text-h2")}
+            className={cn(
+              "text-[var(--text-title-cool)] m-0",
+              size === "md" ? "text-h4" : "text-h2"
+            )}
           >
             {children}
           </h1>
@@ -133,7 +163,7 @@ export function PageTitle({ children, sub, action, titleAction, size = "lg", sub
         {sub && (
           <p
             className={cn(
-              "text-body-md leading-body font-normal text-[var(--text-label-cool)] m-0 mt-8 md:mt-12",
+              "text-body-sm md:text-body-md leading-body font-normal text-[var(--text-label-cool)] m-0 mt-4 md:mt-12",
               subTruncate && "md:truncate"
             )}
           >
@@ -153,8 +183,8 @@ const BTN_BASE =
   "whitespace-nowrap cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-not-allowed";
 
 const BTN_SIZE = {
-  sm: "h-[32px] px-12 text-body-sm",
-  md: "h-[38px] px-16 text-body-sm",
+  sm: "h-[var(--btn-h-sm,32px)] px-12 text-body-sm",
+  md: "h-[var(--btn-h-md,38px)] px-16 text-body-sm",
   lg: "h-[44px] px-24 text-[15px]",
 };
 
@@ -793,7 +823,11 @@ export function Empty({ title, body, action, icon, art }) {
         </div>
       ) : null}
       <p className="text-item-title text-[var(--text-title-cool)] m-0">{title}</p>
-      {body && <p className="text-body-sm leading-normal font-normal text-[var(--text-label-cool)] m-0 mt-4 max-w-[380px]">{body}</p>}
+      {body && (
+        <p className="text-body-sm leading-normal font-normal text-[var(--text-label-cool)] m-0 mt-4 max-w-[380px]">
+          {body}
+        </p>
+      )}
       {action && <div className="mt-16">{action}</div>}
     </div>
   );

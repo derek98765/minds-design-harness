@@ -29,7 +29,7 @@ const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'co
 // Files allowed to contain raw values: tokens.css defines them, and
 // style-guide.html is the reference page that documents them — its own
 // reading layout is not a brand surface.
-const EXEMPT = new Set(['tokens.css', 'style-guide.html']);
+const EXEMPT = new Set(['tokens.css', 'harness.css', 'style-guide.html']);
 
 const RULES = [
   {

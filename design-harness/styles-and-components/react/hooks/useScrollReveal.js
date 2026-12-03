@@ -24,7 +24,7 @@ export function useScrollReveal({ threshold = 0.12 } = {}) {
     // Wrap in reveal-ready so CSS rules set the initial hidden state
     container.classList.add("reveal-ready");
 
-    elements.forEach((el) => {
+    elements.forEach(el => {
       const variant = el.dataset.reveal || "fade-up";
       el.classList.add(variant);
       el.style.willChange = "opacity, transform";
@@ -33,8 +33,8 @@ export function useScrollReveal({ threshold = 0.12 } = {}) {
     });
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
           el.classList.add("is-visible");
@@ -44,7 +44,7 @@ export function useScrollReveal({ threshold = 0.12 } = {}) {
       { threshold }
     );
 
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach(el => observer.observe(el));
 
     return () => observer.disconnect();
   }, [threshold]);
