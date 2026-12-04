@@ -12,7 +12,6 @@ your-project/
 ├── CLAUDE.md          ← from this repo's root
 ├── AGENTS.md          ← from this repo's root
 ├── DESIGN.md          ← from this repo's root
-├── .claude/agents/    ← the design-reviewer agent
 └── design-harness/    ← this whole folder
 ```
 

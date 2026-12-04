@@ -74,9 +74,9 @@ Take full-page screenshots at **1440px** and **390px** wide.
 Get an independent review of the screenshots, following
 [review/reviewer.md](review/reviewer.md):
 
-- **If your tool can start a subagent** (for example Claude Code's
-  `design-reviewer` agent), hand it the screenshots, the brief, the section plan,
-  and the concept image if there is one. Don't hand it your opinion of the page.
+- **If your tool can start a subagent**, give it the reviewer guide, the
+  screenshots, the brief, the section plan, and the concept image if there is
+  one. Don't hand it your opinion of the page.
 - **If it can't,** do the review yourself as a separate pass. Re-read
   `reviewer.md` and the rubric, look only at the screenshots, and score them
   as if someone else built the page.
