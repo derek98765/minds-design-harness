@@ -140,9 +140,15 @@ Run the checks and fix anything they report:
 node design-harness/checks/check-spacing.mjs <your-file-or-dir>
 node design-harness/checks/check-hardcoded.mjs <your-file-or-dir>
 node design-harness/checks/check-button-text.mjs <your-file-or-dir>
+node design-harness/checks/check-brand.mjs <your-file-or-dir>
 node design-harness/checks/check-doc-refs.mjs <your-file-or-dir> --class-pattern '-v2$' \
   --css design-harness/styles-and-components/tokens.css design-harness/styles-and-components/harness.css
 ```
+
+`check-brand` catches breaks of DESIGN.md's rules: orange on a headline, all-caps or
+mid-weight headlines, a lit button without its shadow, more than one lit orange action in
+a file, manual letter-spacing, and legacy appendix tokens. Errors fail; warnings mean
+"look at this" (two lit orange buttons can be fine in different views).
 
 `check-doc-refs` catches a `-v2` class that doesn't exist (a made-up or misspelled name
 renders unstyled with no error). After syncing from the frontend, also run it on the

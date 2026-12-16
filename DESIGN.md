@@ -386,7 +386,9 @@ Before calling a page done, run the scripts in [checks/](design-harness/checks/)
 and walk [review-checklist.md](design-harness/checks/review-checklist.md).
 `check-spacing.mjs` catches spacing numbers outside the 21-step scale;
 `check-button-text.mjs` catches wrapping button labels; `check-hardcoded.mjs`
-catches hardcoded values that have a token.
+catches hardcoded values that have a token. `check-brand.mjs` catches breaks of the rules above
+(orange on a headline, all-caps or mid-weight headlines, a lit button without its shadow,
+more than one lit orange action in a file, manual letter-spacing, legacy tokens).
 
 ### Visual reference
 
